@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FFF9C4; 
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.background-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    padding: 20px;
+    pointer-events: none;
+    
+    display: grid;
+    grid-template-columns: repeat(15, 1fr); 
+    grid-row-gap: 50px; 
+    justify-items: center;
+    align-items: center;
+
+    color: #D48C45;
+    opacity: 0.25;
+    font-size: 1.5rem;
+
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+}
+
+.header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    color: #6D3D33;
+}
+
+.back-btn {
+    position: absolute;
+    left: 50px;
+    text-decoration: none;
+    color: #6D3D33;
+    font-size: 2rem;
+}
+
+.lang-title {
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wheel-container {
+    position: relative;
+    z-index: 10;
+    height: 75vh;
+    overflow-y: scroll;
+    text-align: center;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.wheel-container::-webkit-scrollbar { display: none; }
+
+.wheel-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 32vh; 
+}
+
+.word-item {
+    display: inline-block;
+    width: fit-content;
+    font-size: 3rem; 
+    color: rgba(109, 61, 51, 0.3); 
+    text-decoration: none;
+    margin: 45px 0;
+    
+    /* 튕김 방지를 위해 scale과 color에 트랜지션 적용 */
+    transition: transform 0.4s ease, color 0.4s ease, border-bottom 0.4s ease;
+    transform: scale(1);
+    
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border-bottom: 5px solid transparent; 
+}
+
+.word-item.active {
+    color: #6D3D33; 
+    font-weight: bold;
+    transform: scale(1.5); 
+    border-bottom: 5px solid #3498db; 
+    padding-bottom: 5px;
+}
+
+.word-item.active:hover {
+    color: transparent;
+    -webkit-text-stroke: 1px #6D3D33;
+    cursor: pointer;
+}
+
+.word-item:not(.active):hover {
+    cursor: default;
+}
+
+.spacer { height: 50vh; }
